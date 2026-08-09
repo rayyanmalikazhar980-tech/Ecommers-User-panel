@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - Market BAZAR</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- Header Navigation -->
+  <header class="bg-slate-900 text-slate-300 border-b border-slate-800 w-full sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+        <span>Market BAZAR</span>
+      </a>
+
+      <nav class="flex items-center space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:text-white transition-all">Home</a>
+        <a href="products.html" class="text-white font-semibold flex items-center gap-1.5">
+          <span>Products</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A3FFB4]"></span>
+        </a>
+        <a href="categories.html" class="hover:text-white transition-all">Categories</a>
+        <a href="cart.html" class="hover:text-white transition-all flex items-center gap-1">
+          Cart <span class="bg-slate-800 text-[#A3FFB4] border border-slate-700/60 text-xs px-2 py-0.5 rounded-full font-bold" id="cart-count">0</span>
+        </a>
+        <a href="profile.html" class="hover:text-white transition-all">Profile</a>
+        
+        <!-- Auth container matching checkAuthState() in store.js -->
+        <div id="auth-nav" class="flex items-center space-x-3 pl-2 border-l border-slate-800">
+          <a href="login.html" class="bg-white hover:bg-slate-100 text-slate-950 font-medium px-4 py-1.5 rounded-xl text-sm transition-all shadow-sm">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-6 py-10 flex-1 w-full">
+    
+    <!-- Page Header -->
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold text-slate-900 tracking-tight">All Products</h1>
+      <p class="text-sm text-slate-500 mt-1">Browse our complete collection of items</p>
+    </div>
+    
+    <!-- Target container for JavaScript rendering -->
+    <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <p class="text-slate-500 col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200/80 shadow-sm text-sm">
+        Loading products...
+      </p>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/user.js"></script>
+</body>
+</html>
